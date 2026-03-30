@@ -12,12 +12,18 @@ cd "${DATADIR}/files_for_db/"
 
 "${METABULI}" build "${RESULTS}/exclusionDB" "${EX_INPUT}" "${ACC2TAXID}" --threads 1 --max-ram 8 --taxonomy-path "${TAXONOMY}"
 
+"${METABULI}" build "${RESULTS}/inclusionDB-custom" "${IN_INPUT}" "${ACC2TAXID}" --threads 1 --max-ram 8 --taxonomy-path "${TAXONOMY}" \
+    --space-mask 11101110111 --custom-metamer ${DATADIR}/files_for_db/reduced_15_pattern.txt
+
+"${METABULI}" build "${RESULTS}/exclusionDB-custom" "${EX_INPUT}" "${ACC2TAXID}" --threads 1 --max-ram 8 --taxonomy-path "${TAXONOMY}" \
+    --space-mask 11101110111 --custom-metamer ${DATADIR}/files_for_db/reduced_15_pattern.txt
+
 cd "${BASE}"
 
 ## Evaluate
 
 ## 1. Compare built DBs with expected DBs.
-CMP_NUM=6
+CMP_NUM=12
 ID_CNT=0
 
 ## Compare results between paired-end FASTA and FASTQ.
@@ -34,6 +40,17 @@ if diff -q "${RESULTS}/inclusionDB/split" "${REF}/in/split"; then
     ID_CNT=$((ID_CNT+1))
 fi
 
+if diff -q "${RESULTS}/inclusionDB-custom/diffIdx" "${REF}/in-custom/diffIdx"; then
+    ID_CNT=$((ID_CNT+1))
+fi
+
+if diff -q "${RESULTS}/inclusionDB-custom/info" "${REF}/in-custom/info"; then
+    ID_CNT=$((ID_CNT+1))
+fi
+
+if diff -q "${RESULTS}/inclusionDB-custom/split" "${REF}/in-custom/split"; then
+    ID_CNT=$((ID_CNT+1))
+fi
 
 ## Exclusion DB
 if diff -q "${RESULTS}/exclusionDB/diffIdx" "${REF}/ex/diffIdx"; then
@@ -45,6 +62,18 @@ if diff -q "${RESULTS}/exclusionDB/info" "${REF}/ex/info"; then
 fi
 
 if diff -q "${RESULTS}/exclusionDB/split" "${REF}/ex/split"; then
+    ID_CNT=$((ID_CNT+1))
+fi
+
+if diff -q "${RESULTS}/exclusionDB-custom/diffIdx" "${REF}/ex-custom/diffIdx"; then
+    ID_CNT=$((ID_CNT+1))
+fi
+
+if diff -q "${RESULTS}/exclusionDB-custom/info" "${REF}/ex-custom/info"; then
+    ID_CNT=$((ID_CNT+1))
+fi
+
+if diff -q "${RESULTS}/exclusionDB-custom/split" "${REF}/ex-custom/split"; then
     ID_CNT=$((ID_CNT+1))
 fi
 

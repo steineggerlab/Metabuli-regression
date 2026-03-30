@@ -1,10 +1,11 @@
-DB_name	1694383046
-Creation_date	2025-7-29
-Metabuli commit used to create the DB	e9f0b244ae3a205bcf6c66dce82b83bfba827641
-Reduced_alphabet	0
+DB_name	1750603881
+Creation_date	2026-3-30
+Metabuli commit used to create the DB	03fe96ce7abd974b629059b0050d981215c8497f
+Spaced_kmer_mask	
 Accession_level	0
 Mask_mode	1
 Mask_prob	0.900000
 Skip_redundancy	1
 Syncmer	0
 Kmer_format	2
+Total_seq_length	29751
