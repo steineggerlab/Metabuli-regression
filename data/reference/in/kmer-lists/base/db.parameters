@@ -1,0 +1,19 @@
+DB_name	1102327142
+Creation_date	2026-11-20
+Metabuli commit used to create the DB	7a13a8934449a91b32cedb1ed6e472a9c1401e49
+Spaced_kmer_mask	
+Mask_mode	3
+Mask_prob	0.900000
+Sdust_T	20
+Sdust_W	64
+Skip_redundancy	1
+Syncmer	0
+Kmer_format	2
+Total_seq_length	149026
+Kmer_position	0
+Info_format	packed_uint
+Info_id_bits	8
+Info_id_count	11336
+Taxonomy_lineage	5406926421777f25
+Taxonomy_max_id	22
+Diffidx_format	2

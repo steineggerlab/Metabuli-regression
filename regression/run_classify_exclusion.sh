@@ -50,7 +50,7 @@ else
 fi
 
 ## 2. Compare recall and precision.
-TARGET="77.2400 1.0000 73.0000 1.0000" # paired-end Recall, paired-end Precision, single-end Recall, single-end Precision
+TARGET="76.9600 1.0000 72.7400 1.0000" # paired-end Recall, paired-end Precision, single-end Recall, single-end Precision
 
 PE_RECALL=$(grep -w 227984 "${RESULTS}/fasta_paired_report.tsv" | awk '{print $1}')
 PE_CLASSIFIED=$(head -n 3 "${RESULTS}/fasta_paired_report.tsv" | tail -n 1 | awk '{print $1}')
@@ -63,7 +63,7 @@ SG_PRECISION=$(echo "scale=4; ${SG_RECALL}/${SG_CLASSIFIED}" | bc)
 ACTUAL="${PE_RECALL} ${PE_PRECISION} ${SG_RECALL} ${SG_PRECISION}"
 
 
-TARGET_CUSTOM="85.4800 1.0000 82.5600 1.0000" # paired-end Recall, paired-end Precision, single-end Recall, single-end Precision
+TARGET_CUSTOM="85.3200 .9932 82.3200 1.0000" # paired-end Recall, paired-end Precision, single-end Recall, single-end Precision
 
 PE_RECALL_CUSTOM=$(grep -w 227984 "${RESULTS}/fasta_paired_custom_report.tsv" | awk '{print $1}')
 PE_CLASSIFIED_CUSTOM=$(head -n 3 "${RESULTS}/fasta_paired_custom_report.tsv" | tail -n 1 | awk '{print $1}')

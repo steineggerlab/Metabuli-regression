@@ -1,15 +1,19 @@
-DB_name	1767410881
-Creation_date	2026-3-30
-Metabuli commit used to create the DB	03fe96ce7abd974b629059b0050d981215c8497f
+DB_name	1108091943
+Creation_date	2026-11-20
+Metabuli commit used to create the DB	7a13a8934449a91b32cedb1ed6e472a9c1401e49
 Spaced_kmer_mask	11101110111
-Accession_level	0
-Mask_mode	1
+Mask_mode	3
 Mask_prob	0.900000
+Sdust_T	20
+Sdust_W	64
 Skip_redundancy	1
 Syncmer	0
 Kmer_format	2
 Total_seq_length	29751
-##Reduction of protein sequence complexity by residue grouping
+Kmer_position	0
+Info_format	packed_uint
+Info_id_bits	8
+Info_id_count	9858
 ===BEGIN_CUSTOM_METAMER===
 {
   "name": "Reduced Alphabet (15+stop)",
@@ -41,3 +45,4 @@ Total_seq_length	29751
   ]
 }
 ===END_CUSTOM_METAMER===
+Taxonomy_lineage	f9e494b0cc81340f
